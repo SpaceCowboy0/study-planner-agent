@@ -4,7 +4,7 @@ A small AI agent that manages study tasks. A local language model decides which 
 
 ## How it works
 
-1. The user's message and the tool descriptions are sent to a local model through Ollama.
+1. The user's message and the tool descriptions are sent to a local model through LM Studio.
 2. If the model asks for a tool, the agent runs it and sends the result back.
 3. Tool errors, such as a wrong date or an unknown id, are returned to the model so it can correct itself.
 4. The loop ends when the model answers, or after 6 steps.
@@ -18,11 +18,15 @@ A small AI agent that manages study tasks. A local language model decides which 
 
 ## Run it
 
+1. In [LM Studio](https://lmstudio.ai), download and load a chat model that supports tool use, such as Qwen2.5 7B Instruct. Then start the local server from the Developer tab.
+2. Run:
+
 ```bash
 pip install -r requirements.txt
-ollama pull qwen2.5:3b
 python main.py
 ```
+
+The agent uses the first chat model that LM Studio lists. To choose another one, set `LMSTUDIO_MODEL` to its identifier.
 
 Try: `Add "Revise CNNs" due 2027-01-15, then show my tasks`
 

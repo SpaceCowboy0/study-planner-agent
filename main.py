@@ -19,7 +19,7 @@ def main():
         try:
             print("Agent:", agent.ask(question))
         except requests.RequestException as error:
-            print("Could not reach Ollama. Is it running?", error)
+            print("LM Studio request failed. Is the local server running with a model loaded?", error)
 
 
 if __name__ == "__main__":
