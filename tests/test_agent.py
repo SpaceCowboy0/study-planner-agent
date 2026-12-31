@@ -15,7 +15,8 @@ def tools():
 
 
 def call(name, **arguments):
-    return {"role": "assistant", "content": "", "tool_calls": [{"function": {"name": name, "arguments": arguments}}]}
+    function = {"name": name, "arguments": json.dumps(arguments)}
+    return {"role": "assistant", "content": "", "tool_calls": [{"id": "1", "type": "function", "function": function}]}
 
 
 def scripted(*replies):
@@ -61,6 +62,7 @@ def test_agent_calls_tool_then_answers(tools):
         call("add_task", title="Bad date", due="tomorrow"),
         call("complete_task", task_id=99),
         call("calculate", expression="1 / 0"),
+        {"role": "assistant", "tool_calls": [{"id": "1", "function": {"name": "list_tasks", "arguments": "{bad"}}]},
     ],
 )
 def test_tool_errors_go_back_to_the_model(tools, bad_call):
